@@ -1,0 +1,36 @@
+{
+  "account_size": 50000,
+  "initial_trailing_drawdown": 2000,
+  "win_rate": 0.75,
+  "reward_risk_ratio": 0.60,
+  "risk_per_trade": 250,
+  "trades_per_day": 1.5,
+  "trading_days": 20,
+  "maximum_number_of_trades": 30,
+  "number_of_simulations": 100000,
+  "random_seed": 42,
+
+  "drawdown": {
+    "mode": "trailing_intraday",
+    "breach_inclusive": true
+  },
+
+  "intratrade": {
+    "model": "excursion",
+    "intratrade_steps": 3,
+    "mfe_distribution": "beta",
+    "mfe_params": [1.0, 3.0],
+    "mae_distribution": "beta",
+    "mae_params": [1.0, 3.0],
+    "maximum_unrealized_profit": 0.60,
+    "maximum_unrealized_loss": 1.0
+  },
+
+  "stages": [
+    {"name": "Step 1",       "profit_target": 3000},
+    {"name": "Step 2",       "profit_target": 2000},
+    {"name": "First Payout", "profit_target": 500}
+  ],
+
+  "profit_multiples": [1.02, 1.05, 1.10, 1.20, 1.50, 2.00]
+}

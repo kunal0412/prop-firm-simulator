@@ -1,0 +1,403 @@
+==============================================================================
+ PROP-FIRM MONTE CARLO REPORT
+==============================================================================
+  Simulations: 100,000    Seed: 42    Run time: 3.5s
+  Account: $50,000    Drawdown rule: trailing drawdown (end of trade) $2,000 (touch = fail)
+  Trade model: i.i.d. Bernoulli (win rate 75.0%, win +0.6R, loss -1R)
+
+STRATEGY
+------------------------------------------------------------------------------
+  Win Rate:                                        75.0%
+  Reward/Risk:                                    1:0.60
+  Risk/Trade:                                       $250
+  Win / Loss per trade:                    +$150 / -$250
+  Expected Value:                                 +0.20R
+  Expected P&L/Trade:                               +$50
+  Breakeven WR:                                    62.5%
+  Horizon:                          20 days x 1.5/day = 30 trades
+  Expected P&L over horizon:        +$1,500 (ignores drawdown)
+
+STEP 1
+------------------------------------------------------------------------------
+  Target:                                                +$3,000
+  Account / drawdown / risk:               $50,000 / $2,000 / $250
+                                                   No time limit  Within 20 days (30 trades)
+  Probability of Passing:                                 98.17%                       5.75%
+  Probability of Failing:                                  1.83%                       0.34%
+  Unresolved / still open:                                 0.00%                      93.91%
+  Exact pass probability (check):                         98.16%                       5.74%
+  95% CI for passing:                           98.09% to 98.25%
+  Median Trades:                                              55
+  Median Days:                                                37
+  Trades to pass: median 55, mean 59.6, 5th-95th pct 28-108
+  Days to pass:   median 37, mean 40.1, 5th-95th pct 19-72
+
+STEP 2  [given the previous stage was passed; n = 98,171]
+------------------------------------------------------------------------------
+  Target:                                                +$2,000
+  Account / drawdown / risk:               $50,000 / $2,000 / $250
+                                                   No time limit  Within 20 days (30 trades)
+  Probability of Passing:                                 98.79%                      39.42%
+  Probability of Failing:                                  1.21%                       0.37%
+  Unresolved / still open:                                 0.00%                      60.22%
+  Exact pass probability (check):                         98.76%                      39.25%
+  95% CI for passing:                           98.72% to 98.86%
+  Median Trades:                                              35
+  Median Days:                                                24
+  Trades to pass: median 35, mean 40.0, 5th-95th pct 16-80
+  Days to pass:   median 24, mean 27.0, 5th-95th pct 11-54
+
+FIRST PAYOUT  [given the previous stage was passed; n = 96,988]
+------------------------------------------------------------------------------
+  Target:                                                  +$500
+  Account / drawdown / risk:               $50,000 / $2,000 / $250
+                                                   No time limit  Within 20 days (30 trades)
+  Probability of Passing:                                 99.67%                      94.72%
+  Probability of Failing:                                  0.33%                       0.18%
+  Unresolved / still open:                                 0.00%                       5.10%
+  Exact pass probability (check):                         99.66%                      94.69%
+  95% CI for passing:                           99.63% to 99.71%
+  Median Trades:                                               6
+  Median Days:                                                 4
+  Trades to pass: median 6, mean 10.8, 5th-95th pct 4-30
+  Days to pass:   median 4, mean 7.5, 5th-95th pct 3-20
+
+OVERALL
+------------------------------------------------------------------------------
+  Probability of completing all stages:
+    no time limit                           96.67%   (95% CI 96.56% to 96.78%)
+    every stage inside its horizon           2.12%
+    whole journey inside one horizon         0.00%
+  Probability of failing somewhere:          3.33%
+    breached during Step 1                   1.83%
+    breached during Step 2                   1.18%
+    breached during First Payout             0.32%
+  Unresolved at the trade cap:               0.00%
+  Trades per completed journey: median 105, mean 110.4, 5th-95th pct 64-174
+  Days per completed journey:   median 71, mean 74.5, 5th-95th pct 44-117
+  Accounts needed per payout:                 1.03
+
+CONTINUOUS ACCOUNT  (one account, no stages)
+------------------------------------------------------------------------------
+  Probability of reaching        before DD  within 30 trades  median trades  median days
+  +2% ($51,000):                    99.38%            80.75%             15           10
+  +5% ($52,500):                    98.46%            21.48%             46           31
+  +10% ($55,000):                   96.92%             0.00%             92           62
+  +20% ($60,000):                   93.97%             0.00%            192          128
+  +50% ($75,000):                   85.89%             0.00%            484          323
+  +100% ($100,000):                 73.90%             0.00%            974          650
+  DD breach within 30 trades:                0.34%
+  DD breach before the top multiple:        26.10%
+  Still running at the trade cap:            0.00%
+  'before DD' = touched before any breach, with no time limit.
+
+ACCOUNT AFTER 30 TRADES  (target = first multiple)
+------------------------------------------------------------------------------
+  Total simulations:                             100,000
+  Successful (no breach):                         99,659
+  Failed (DD breach):                                341
+  Probability of success:                         99.66%
+  Probability of failure:                          0.34%
+  Probability of trailing DD breach:               0.34%
+  Probability of reaching target:                 80.75%
+  Never reached target in horizon:                19.25%
+  Expected final equity:                         $51,499
+  Median final equity:                           $51,700
+  25th / 75th pct final equity:        $50,900 / $52,100
+  5th / 95th pct final equity:         $49,700 / $52,900
+  Expected final P&L:                            +$1,499
+  Median / average peak equity:        $51,700 / $51,740
+  95th pct peak equity:                          $53,000
+  Average / median max drawdown:             $674 / $600
+  95th pct max drawdown:                          $1,300
+  Maximum observed drawdown:                      $2,200
+  Median / average trades to target:           12 / 14.9
+  Median / average days to target:              8 / 10.2
+
+RUN STATISTICS - Step 1 played to a result
+------------------------------------------------------------------------------
+  Total simulations:                             100,000
+  Successful (target hit):                        98,171
+  Failed (DD breach):                              1,829
+  Probability of success:                         98.17%
+  Probability of failure:                          1.83%
+  Probability of trailing DD breach:               1.83%
+  Probability of reaching target:                 98.17%
+  Never reached target in horizon:                94.25%
+  Expected final equity:                         $52,978
+  Median final equity:                           $53,050
+  25th / 75th pct final equity:        $53,000 / $53,100
+  5th / 95th pct final equity:         $53,000 / $53,100
+  Expected final P&L:                            +$2,978
+  Median / average peak equity:        $53,050 / $53,016
+  95th pct peak equity:                          $53,100
+  Average / median max drawdown:             $815 / $750
+  95th pct max drawdown:                          $1,600
+  Maximum observed drawdown:                      $2,200
+  Median / average trades to target:           55 / 59.6
+  Median / average days to target:             37 / 40.1
+
+LOSING STREAKS  (the strategy alone, before any account rule)
+------------------------------------------------------------------------------
+   Trades  avg longest  longest seen    P(3+ in a row)    P(5+ in a row)    P(7+ in a row)   P(10+ in a row)
+       30         2.19             9            29.27%             1.93%             0.11%             0.00%
+                              exact:            29.22%             1.92%             0.11%             0.00%
+      100         3.03            11            69.91%             6.78%             0.43%             0.01%
+                              exact:            69.94%             6.84%             0.43%             0.01%
+      250         3.70            12            95.14%            16.59%             1.14%             0.02%
+                              exact:            95.20%            16.57%             1.11%             0.02%
+
+EXPECTED VALUE  vs  PROBABILITY OF SUCCESS UNDER PATH-DEPENDENT RISK
+------------------------------------------------------------------------------
+  Expected value says: +0.20R = +$50 per trade, +$1,500 over 30 trades.
+  The account actually averages +$1,499 after 30 trades, because 0.34% of accounts are stopped out by the trailing drawdown first.
+  Left running, 26.10% of accounts eventually breach before the top multiple even though every trade has the same edge.
+  Step 1: expectancy is positive, yet 1.83% of attempts breach before the target and only 5.75% pass inside the 30-trade horizon.
+  Whole journey: 3.33% of traders fail somewhere; 96.67% complete it with no time limit.
+  Expectancy is an average over all sequences; passing depends on the order of wins and
+  losses relative to a threshold that ratchets up behind every new equity high.
+
+ECONOMICS  (no time limit; set challenge_fee / payout_amount / profit_split to your firm's numbers)
+------------------------------------------------------------------------------
+  Payout value on completion:                       $500
+  Challenge fee per attempt:                          $0
+  Completion probability:                         96.67%
+  Accounts needed per payout:                       1.03
+  Fees spent per payout:                              $0
+  Expected net per attempt:                        +$483
+  Average days per attempt:                         73.8
+  Expected net per trading day:                      +$7
+
+ECONOMICS  (every stage inside its horizon; set challenge_fee / payout_amount / profit_split to your firm's numbers)
+------------------------------------------------------------------------------
+  Payout value on completion:                       $500
+  Challenge fee per attempt:                          $0
+  Completion probability:                          2.12%
+  Accounts needed per payout:                      47.13
+  Fees spent per payout:                              $0
+  Expected net per attempt:                         +$11
+  Average days per attempt:                         73.8
+  Expected net per trading day:                      +$0
+
+
+SAMPLE PATHS (Step 1 attempts; threshold = peak - drawdown)
+------------------------------------------------------------------------------
+
+BEST PATH - fastest pass: target reached in 20 trades
+  trade     equity       peak  threshold  drawdown   result   cum R
+      0     50,000     50,000     48,000         0            +0.00
+      1     50,150     50,150     48,150         0     +150   +0.60
+      2     50,300     50,300     48,300         0     +150   +1.20
+      3     50,450     50,450     48,450         0     +150   +1.80
+      4     50,600     50,600     48,600         0     +150   +2.40
+      5     50,750     50,750     48,750         0     +150   +3.00
+      6     50,900     50,900     48,900         0     +150   +3.60
+      7     51,050     51,050     49,050         0     +150   +4.20
+      8     51,200     51,200     49,200         0     +150   +4.80
+      9     51,350     51,350     49,350         0     +150   +5.40
+     10     51,500     51,500     49,500         0     +150   +6.00
+     11     51,650     51,650     49,650         0     +150   +6.60
+     12     51,800     51,800     49,800         0     +150   +7.20
+     13     51,950     51,950     49,950         0     +150   +7.80
+     14     52,100     52,100     50,100         0     +150   +8.40
+     15     52,250     52,250     50,250         0     +150   +9.00
+     16     52,400     52,400     50,400         0     +150   +9.60
+     17     52,550     52,550     50,550         0     +150  +10.20
+     18     52,700     52,700     50,700         0     +150  +10.80
+     19     52,850     52,850     50,850         0     +150  +11.40
+     20     53,000     53,000     51,000         0     +150  +12.00
+
+MEDIAN PATH - typical outcome: final equity $53,050 after 55 trades
+  trade     equity       peak  threshold  drawdown   result   cum R
+      0     50,000     50,000     48,000         0            +0.00
+      1     50,150     50,150     48,150         0     +150   +0.60
+      2     50,300     50,300     48,300         0     +150   +1.20
+      3     50,450     50,450     48,450         0     +150   +1.80
+      4     50,600     50,600     48,600         0     +150   +2.40
+      5     50,750     50,750     48,750         0     +150   +3.00
+      6     50,500     50,750     48,750       250     -250   +2.00
+      7     50,650     50,750     48,750       100     +150   +2.60
+      8     50,800     50,800     48,800         0     +150   +3.20
+      9     50,950     50,950     48,950         0     +150   +3.80
+     10     50,700     50,950     48,950       250     -250   +2.80
+     11     50,850     50,950     48,950       100     +150   +3.40
+     12     51,000     51,000     49,000         0     +150   +4.00
+     13     51,150     51,150     49,150         0     +150   +4.60
+     14     51,300     51,300     49,300         0     +150   +5.20
+     15     51,450     51,450     49,450         0     +150   +5.80
+    ...
+     48     52,800     52,800     50,800         0     +150  +11.20
+     49     52,950     52,950     50,950         0     +150  +11.80
+     50     52,700     52,950     50,950       250     -250  +10.80
+     51     52,450     52,950     50,950       500     -250   +9.80
+     52     52,600     52,950     50,950       350     +150  +10.40
+     53     52,750     52,950     50,950       200     +150  +11.00
+     54     52,900     52,950     50,950        50     +150  +11.60
+     55     53,050     53,050     51,050         0     +150  +12.20
+
+WORST SURVIVING PATH - survived after coming within $50 of the threshold
+  trade     equity       peak  threshold  drawdown   result   cum R
+      0     50,000     50,000     48,000         0            +0.00
+      1     50,150     50,150     48,150         0     +150   +0.60
+      2     49,900     50,150     48,150       250     -250   -0.40
+      3     49,650     50,150     48,150       500     -250   -1.40
+      4     49,800     50,150     48,150       350     +150   -0.80
+      5     49,550     50,150     48,150       600     -250   -1.80
+      6     49,700     50,150     48,150       450     +150   -1.20
+      7     49,850     50,150     48,150       300     +150   -0.60
+      8     49,600     50,150     48,150       550     -250   -1.60
+      9     49,750     50,150     48,150       400     +150   -1.00
+     10     49,500     50,150     48,150       650     -250   -2.00
+     11     49,650     50,150     48,150       500     +150   -1.40
+     12     49,400     50,150     48,150       750     -250   -2.40
+     13     49,550     50,150     48,150       600     +150   -1.80
+     14     49,300     50,150     48,150       850     -250   -2.80
+     15     49,450     50,150     48,150       700     +150   -2.20
+    ...
+    115     52,850     52,850     50,850         0     +150  +11.40
+    116     52,600     52,850     50,850       250     -250  +10.40
+    117     52,750     52,850     50,850       100     +150  +11.00
+    118     52,500     52,850     50,850       350     -250  +10.00
+    119     52,650     52,850     50,850       200     +150  +10.60
+    120     52,800     52,850     50,850        50     +150  +11.20
+    121     52,950     52,950     50,950         0     +150  +11.80
+    122     53,100     53,100     51,100         0     +150  +12.40
+
+TYPICAL FAILED PATH - breached the trailing threshold on trade 54 (median failure)
+  trade     equity       peak  threshold  drawdown   result   cum R
+      0     50,000     50,000     48,000         0            +0.00
+      1     50,150     50,150     48,150         0     +150   +0.60
+      2     49,900     50,150     48,150       250     -250   -0.40
+      3     50,050     50,150     48,150       100     +150   +0.20
+      4     50,200     50,200     48,200         0     +150   +0.80
+      5     50,350     50,350     48,350         0     +150   +1.40
+      6     50,500     50,500     48,500         0     +150   +2.00
+      7     50,250     50,500     48,500       250     -250   +1.00
+      8     50,400     50,500     48,500       100     +150   +1.60
+      9     50,550     50,550     48,550         0     +150   +2.20
+     10     50,700     50,700     48,700         0     +150   +2.80
+     11     50,450     50,700     48,700       250     -250   +1.80
+     12     50,600     50,700     48,700       100     +150   +2.40
+     13     50,350     50,700     48,700       350     -250   +1.40
+     14     50,100     50,700     48,700       600     -250   +0.40
+     15     49,850     50,700     48,700       850     -250   -0.60
+    ...
+     47     50,250     51,350     49,350     1,100     +150   +1.00
+     48     50,000     51,350     49,350     1,350     -250   -0.00
+     49     50,150     51,350     49,350     1,200     +150   +0.60
+     50     50,300     51,350     49,350     1,050     +150   +1.20
+     51     50,050     51,350     49,350     1,300     -250   +0.20
+     52     49,800     51,350     49,350     1,550     -250   -0.80
+     53     49,550     51,350     49,350     1,800     -250   -1.80
+     54     49,300     51,350     49,350     2,050     -250   -2.80
+
+ECONOMIC / PROP-FIRM QUESTIONS
+------------------------------------------------------------------------------
+  1. Risk per trade that maximises P(finish all stages inside their horizons):
+       $ 100: complete    0.0% in horizon,  100.0% no limit, fail    0.0%
+       $ 150: complete    0.0% in horizon,   99.9% no limit, fail    0.1%
+       $ 200: complete    0.1% in horizon,   99.0% no limit, fail    1.0%
+       $ 250: complete    2.3% in horizon,   96.6% no limit, fail    3.4%
+       $ 300: complete   11.6% in horizon,   93.4% no limit, fail    6.6%
+       $ 400: complete   30.4% in horizon,   82.3% no limit, fail   17.7%
+       $ 500: complete   46.6% in horizon,   71.5% no limit, fail   28.5%
+     -> best: $500
+  2. Risk per trade with the best expected payout per day while P(fail) <= 10%:
+     -> $300 (fail 6.6%, net/day +$8); 5 of 7 candidates qualify
+  3. Win rate 70% -> 75%: P(complete) 75.9% -> 96.6% (+20.7 pts); inside horizon 0.2% -> 2.3%
+  4. R:R 1:0.60 -> 1:0.80: P(complete) 96.6% -> 99.5% (+2.9 pts); inside horizon 2.3% -> 31.4%
+  5. 1 vs 2 trades/day (same 20 days): P(complete inside horizon) 0.0% vs 2.3%; P(fail) 3.4% vs 3.4%; days per attempt 109.4 vs 55.1
+  6. Challenge accounts per successful payout (base case): 1.04
+  7. Expectancy is +0.20R yet 3.4% of full journeys end in a drawdown breach and 0.36% of plain accounts breach inside the horizon.
+  8. Best survival-adjusted return (net per day) over win rate x risk grid: WR 80%, risk $400 -> +$14/day, P(complete) 95.9%
+
+SENSITIVITY SWEEPS
+------------------------------------------------------------------------------
+
+P(complete all stages), no time limit  [reward_risk_ratio x win_rate]
+  rows: reward_risk_ratio   columns: win_rate
+                   0.6      0.65       0.7      0.75       0.8      0.85
+         0.4      0.0%      0.0%      2.0%     48.7%     94.2%     99.7%
+         0.5      0.0%      2.1%     37.2%     86.9%     99.0%     99.9%
+         0.6      1.2%     24.9%     75.9%     96.6%     99.8%    100.0%
+        0.75     25.1%     71.1%     93.9%     99.3%     99.9%    100.0%
+         1.0     74.4%     93.1%     98.6%     99.8%     99.9%    100.0%
+        1.25     91.7%     98.0%     99.6%     99.9%    100.0%    100.0%
+         1.5     95.7%     98.9%     99.8%    100.0%    100.0%    100.0%
+
+P(complete all stages), every stage inside its horizon  [reward_risk_ratio x win_rate]
+  rows: reward_risk_ratio   columns: win_rate
+                   0.6      0.65       0.7      0.75       0.8      0.85
+         0.4      0.0%      0.0%      0.0%      0.0%      0.0%      0.1%
+         0.5      0.0%      0.0%      0.0%      0.2%      1.6%      9.7%
+         0.6      0.0%      0.0%      0.2%      2.3%     10.7%     33.4%
+        0.75      0.2%      1.5%      8.2%     26.2%     55.3%     83.5%
+         1.0      9.7%     27.7%     53.8%     78.7%     94.1%     99.1%
+        1.25     35.8%     62.5%     84.2%     95.3%     99.2%     99.9%
+         1.5     67.2%     86.6%     96.2%     99.3%     99.9%    100.0%
+
+P(complete all stages), no time limit  [risk_per_trade x win_rate]
+  rows: risk_per_trade   columns: win_rate
+                   0.6      0.65       0.7      0.75       0.8      0.85
+         100      0.0%     61.1%     99.5%    100.0%    100.0%    100.0%
+         150      0.3%     40.9%     95.2%     99.9%    100.0%    100.0%
+         200      0.8%     30.5%     86.3%     99.0%    100.0%    100.0%
+         250      1.2%     24.9%     75.9%     96.6%     99.8%    100.0%
+         300      1.7%     22.2%     67.9%     93.4%     99.2%     99.9%
+         400      2.5%     17.2%     51.6%     82.3%     95.9%     99.3%
+         500      3.5%     15.6%     42.4%     71.5%     90.0%     97.8%
+
+P(complete all stages), every stage inside its horizon  [risk_per_trade x win_rate]
+  rows: risk_per_trade   columns: win_rate
+                   0.6      0.65       0.7      0.75       0.8      0.85
+         100      0.0%      0.0%      0.0%      0.0%      0.0%      0.0%
+         150      0.0%      0.0%      0.0%      0.0%      0.0%      0.0%
+         200      0.0%      0.0%      0.0%      0.1%      0.8%      4.6%
+         250      0.0%      0.0%      0.2%      2.3%     10.7%     33.4%
+         300      0.0%      0.4%      2.4%     11.6%     35.1%     67.8%
+         400      0.4%      2.3%     10.4%     30.4%     60.6%     86.5%
+         500      1.4%      6.3%     20.8%     46.6%     74.7%     93.2%
+
+P(complete all stages), no time limit  [risk_per_trade x reward_risk_ratio]
+  rows: risk_per_trade   columns: reward_risk_ratio
+                   0.4       0.5       0.6      0.75       1.0      1.25       1.5
+         100     93.2%     99.9%    100.0%    100.0%    100.0%    100.0%    100.0%
+         150     76.0%     98.8%     99.9%    100.0%    100.0%    100.0%    100.0%
+         200     59.4%     94.3%     99.0%     99.9%    100.0%    100.0%    100.0%
+         250     48.7%     86.9%     96.6%     99.3%     99.8%     99.9%    100.0%
+         300     40.9%     82.0%     93.4%     97.9%     99.5%     99.7%     99.9%
+         400     30.2%     63.9%     82.3%     92.0%     95.9%     98.1%     98.6%
+         500     26.5%     53.0%     71.5%     83.9%     91.4%     94.7%     95.8%
+
+P(complete all stages), every stage inside its horizon  [risk_per_trade x reward_risk_ratio]
+  rows: risk_per_trade   columns: reward_risk_ratio
+                   0.4       0.5       0.6      0.75       1.0      1.25       1.5
+         100      0.0%      0.0%      0.0%      0.0%      0.0%      2.3%     31.5%
+         150      0.0%      0.0%      0.0%      0.1%     14.5%     52.8%     88.2%
+         200      0.0%      0.0%      0.1%      5.9%     52.1%     88.4%     98.0%
+         250      0.0%      0.2%      2.3%     26.2%     78.7%     95.3%     99.3%
+         300      0.0%      1.1%     11.6%     44.5%     88.7%     98.0%     99.7%
+         400      0.8%     11.0%     30.4%     67.9%     93.1%     97.7%     98.5%
+         500      4.0%     23.7%     46.6%     75.5%     91.0%     94.7%     95.8%
+
+P(complete all stages), every stage inside its horizon  [risk_per_trade x trades_per_month]
+  rows: risk_per_trade   columns: trades_per_month
+                    15        20        30        40        60        80
+         100      0.0%      0.0%      0.0%      0.0%      0.0%      0.3%
+         150      0.0%      0.0%      0.0%      0.0%      4.6%     22.4%
+         200      0.0%      0.0%      0.1%      2.0%     26.7%     56.5%
+         250      0.0%      0.0%      2.3%     14.0%     51.0%     75.6%
+         300      0.0%      0.6%     11.6%     26.5%     64.8%     82.8%
+         400      0.7%      6.3%     30.4%     51.9%     74.6%     80.8%
+         500      6.3%     20.8%     46.6%     61.8%     70.3%     71.4%
+
+P(complete all stages)  [risk_per_trade x trailing_drawdown]
+  rows: risk_per_trade   columns: trailing_drawdown
+                  1000      1500      2000      2500      3000      4000
+         100     97.7%     99.9%    100.0%    100.0%    100.0%    100.0%
+         150     87.4%     98.6%     99.9%    100.0%    100.0%    100.0%
+         200     68.0%     94.2%     99.0%     99.8%    100.0%    100.0%
+         250     52.3%     86.6%     96.6%     99.2%     99.8%    100.0%
+         300     42.7%     77.5%     93.4%     97.8%     99.3%    100.0%
+         400     32.7%     61.5%     82.3%     93.3%     97.1%     99.5%
+         500     16.2%     47.3%     71.5%     85.7%     92.8%     98.2%
