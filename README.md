@@ -1,4 +1,38 @@
-# prop_monte_carlo
+# Prop Firm Simulator
+
+[![tests](https://github.com/kunal0412/prop-firm-simulator/actions/workflows/tests.yml/badge.svg)](https://github.com/kunal0412/prop-firm-simulator/actions/workflows/tests.yml)
+
+**What is the real probability of passing a prop-firm challenge and reaching the first payout?**
+A vectorised Monte Carlo engine that simulates up to millions of accounts under a firm's actual rules (profit
+targets per stage, a trailing drawdown that ratchets up behind every equity high), checked against an exact
+dynamic-programming solution. 149 tests.
+
+**The headline finding for a typical setup** ($50k account, $2k trailing drawdown, 75% win rate at 1:0.6 reward/risk,
+$250 risk, 1.5 trades a day): the edge is real (+0.20R a trade) and the drawdown rarely kills the account, with
+96.7% of accounts eventually completing all three stages. But only **2.1%** do it within the 20-day windows,
+because +$3,000 at +$50 a trade needs about 60 trades. **The binding constraint is time, not drawdown.**
+
+| | No time limit | Inside 20 days (30 trades) |
+|---|---|---|
+| Pass Step 1 (+$3,000) | 98.17% | 5.75% |
+| Complete all stages | 96.67% | 2.12% |
+
+The exact lattice solver agrees with the simulation to within 0.02 percentage points on every stage.
+
+![sample paths](prop_monte_carlo/example_output/05_sample_paths.png)
+
+**What makes it more than a coin-flip simulator**
+- Path-dependent trailing drawdown (end-of-trade, end-of-day, intraday on unrealised P&L, lock levels, static).
+- Sequential stages simulated per account, so conditional pass rates are measured, not multiplied.
+- Exact dynamic-programming oracle for the basic model; brute-force enumeration checks the oracle; the vectorised
+  kernel is checked trade-for-trade against a plain Python loop; the suite was mutation-tested.
+- Swappable trade models: independent, Markov streaks, regime switching, decaying edge, bootstrapped real trades.
+- Sensitivity heatmaps and the economic questions: accounts needed per payout, expected net per day, the risk per
+  trade that maximises the chance of a payout.
+
+---
+
+## prop_monte_carlo: technical documentation
 
 A vectorised Monte Carlo engine that answers one question: **given a strategy (win rate, reward:risk,
 risk per trade, trade frequency) and a prop firm's rules (profit targets, trailing drawdown), what is the
